@@ -146,6 +146,8 @@ fun SettingsScreen(
     var preferIpv6 by rememberMmkvBool(AppConfig.PREF_PREFER_IPV6, false)
     var sniffingEnabled by rememberMmkvBool(AppConfig.PREF_SNIFFING_ENABLED, true)
     var routeOnlyEnabled by rememberMmkvBool(AppConfig.PREF_ROUTE_ONLY_ENABLED, false)
+    var autoPilotEnabled by rememberMmkvBool(AppConfig.PREF_AUTOPILOT_ENABLED, true)
+    var autoPilotFailover by rememberMmkvBool(AppConfig.PREF_AUTOPILOT_FAILOVER, true)
     var remoteDns by rememberMmkvString(AppConfig.PREF_REMOTE_DNS, "")
     var domesticDns by rememberMmkvString(AppConfig.PREF_DOMESTIC_DNS, "")
     var dnsParallelQuery by rememberMmkvBool(AppConfig.PREF_DNS_PARALLEL_QUERY, false)
@@ -397,6 +399,18 @@ fun SettingsScreen(
                     summary = stringResource(R.string.summary_pref_route_only_enabled),
                     checked = routeOnlyEnabled,
                     onCheckedChange = { routeOnlyEnabled = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_autopilot),
+                    summary = stringResource(R.string.summary_pref_autopilot),
+                    checked = autoPilotEnabled,
+                    onCheckedChange = { autoPilotEnabled = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_autopilot_failover),
+                    summary = stringResource(R.string.summary_pref_autopilot_failover),
+                    checked = autoPilotFailover,
+                    onCheckedChange = { autoPilotFailover = it }
                 )
                 SettingsSwitchItem(
                     title = stringResource(R.string.title_pref_enable_local_proxy),

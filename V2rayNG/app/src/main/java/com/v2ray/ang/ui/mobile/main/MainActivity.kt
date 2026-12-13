@@ -18,6 +18,7 @@ import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.enums.PermissionType
 import com.v2ray.ang.extension.toast
 import com.v2ray.ang.extension.toastSuccess
+import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsChangeManager
 import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.ui.mobile.AboutActivity
@@ -227,6 +228,16 @@ open class MainActivity : HelperBaseComponentActivity() {
     }
 
     private fun startV2Ray() {
+        // AutoPilot: the profile remembered for this network takes the start; the screen follows
+        // it — its group too when the view is inside one — so what runs is what is shown.
+        LauncherManager.applyAutoPilotSelection(this)?.let { guid ->
+            val subId = MmkvManager.decodeServerConfig(guid)?.subscriptionId
+            val groupId = mainViewModel.uiState.value.selectedGroupId
+            if (!subId.isNullOrEmpty() && groupId.isNotEmpty() && groupId != subId) {
+                mainViewModel.onAction(MainAction.SelectGroup(subId))
+            }
+            mainViewModel.updateSelectedGuid(guid)
+        }
         if (mainViewModel.uiState.value.selectedGuid.isNullOrEmpty()) {
             toast(R.string.title_file_chooser)
             return

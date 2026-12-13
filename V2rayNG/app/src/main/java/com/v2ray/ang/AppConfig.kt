@@ -113,6 +113,11 @@ object AppConfig {
     const val PREF_AUTO_SORT_AFTER_TEST = "pref_auto_sort_after_test"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
+    /** AutoPilot: remember the profile that proved itself per network and select it on connect. */
+    const val PREF_AUTOPILOT_ENABLED = "pref_autopilot_enabled"
+    /** AutoPilot: switch to the next candidate when the tunnel stops answering probes. */
+    const val PREF_AUTOPILOT_FAILOVER = "pref_autopilot_failover"
+
     /** Cache keys. */
     const val CACHE_SUBSCRIPTION_ID = "cache_subscription_id"
 

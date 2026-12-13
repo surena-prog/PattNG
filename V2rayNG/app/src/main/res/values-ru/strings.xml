@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">Определять домены назначения в трафике (по умолчанию включено)</string>
     <string name="title_pref_route_only_enabled">Домен только для маршрутизации (routeOnly)</string>
     <string name="summary_pref_route_only_enabled">Использовать доменное имя только для маршрутизации и сохранять целевой адрес в виде IP</string>
+    <string name="title_pref_autopilot">Память сетей AutoPilot</string>
+    <string name="summary_pref_autopilot">Запоминать, какой сервер работал в каждой сети, и выбирать его автоматически при подключении.</string>
+    <string name="title_pref_autopilot_failover">Автосмена при сбое</string>
+    <string name="summary_pref_autopilot_failover">Если тунель перестаёт отвечать, автоматически переключиться на следующий работающий в этой сети сервер.</string>
 
     <string name="title_pref_local_dns_enabled">Использовать локальный сервер DNS</string>
     <string name="summary_pref_local_dns_enabled">Обслуживание выполняется DNS-модулем ядра (в настройках маршрутизации рекомендуется выбрать режим «Все, кроме LAN и Китая»)</string>

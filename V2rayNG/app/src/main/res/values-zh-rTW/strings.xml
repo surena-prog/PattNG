@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">從流量中探測目標網域（預設啟用）。</string>
     <string name="title_pref_route_only_enabled">啟用 routeOnly</string>
     <string name="summary_pref_route_only_enabled">將嗅探得到的網域只用於路由，代理目標位址仍為 IP</string>
+    <string name="title_pref_autopilot">AutoPilot 網路記憶</string>
+    <string name="summary_pref_autopilot">記住每個網路上可用的伺服器，連線時自動選取它。</string>
+    <string name="title_pref_autopilot_failover">故障時自動切換</string>
+    <string name="summary_pref_autopilot_failover">通道無回應時，自動切換到此網路上可用的下一個伺服器。</string>
 
     <string name="title_pref_local_dns_enabled">啟用本機 DNS</string>
     <string name="summary_pref_local_dns_enabled">DNS 由核心的 DNS 模組處理（若需要路由略過區域網路和中國大陸位址，建議啟用）。</string>

@@ -200,6 +200,9 @@ class MainViewModel(
             MainServiceEvent.StateStartSuccess -> {
                 toastSuccess(R.string.toast_services_success)
                 updateRunningState(true)
+                // A start may have taken another profile over — AutoPilot's failover switches in
+                // the daemon — so the screen re-reads what actually runs.
+                refreshSelectedGuid()
             }
 
             is MainServiceEvent.StateStartFailure -> {

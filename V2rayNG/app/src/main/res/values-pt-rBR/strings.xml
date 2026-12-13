@@ -243,6 +243,10 @@
     <string name="summary_pref_sniffing_enabled">Detecta os domínios de destino a partir do tráfego (ativado por padrão).</string>
     <string name="title_pref_route_only_enabled">Ativar routeOnly</string>
     <string name="summary_pref_route_only_enabled">Usa o nome de domínio detectado apenas para roteamento e mantém o endereço de destino como o endereço IP.</string>
+    <string name="title_pref_autopilot">Memória de rede do AutoPilot</string>
+    <string name="summary_pref_autopilot">Lembra qual servidor funcionou em cada rede e o seleciona automaticamente ao conectar.</string>
+    <string name="title_pref_autopilot_failover">Troca automática em caso de falha</string>
+    <string name="summary_pref_autopilot_failover">Quando o túnel para de responder, troca automaticamente para o próximo servidor que funciona nesta rede.</string>
 
     <string name="title_pref_local_dns_enabled">Ativar DNS local</string>
     <string name="summary_pref_local_dns_enabled">DNS processado pelo módulo de DNS do núcleo (recomendado se você precisa de roteamento ignorando a LAN e endereços do continente)</string>

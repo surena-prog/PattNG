@@ -561,6 +561,22 @@ object SettingsManager {
     }
 
     /**
+     * Whether a fresh start selects the profile AutoPilot remembers for the network it is on.
+     * On by default: a remembered profile exists only after it answered a probe on that network.
+     */
+    fun isAutoPilotEnabled(): Boolean {
+        return MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTOPILOT_ENABLED, true)
+    }
+
+    /**
+     * Whether a tunnel that stops answering AutoPilot's probes switches to the next candidate.
+     * On by default, see [AutoPilotPolicy][com.v2ray.ang.util.AutoPilotPolicy] for the rules.
+     */
+    fun isAutoPilotFailoverEnabled(): Boolean {
+        return MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTOPILOT_FAILOVER, true)
+    }
+
+    /**
      * Check if Xray-core's own TUN inbound carries the traffic: the VPN mode with HEV TUN off. The root mode always
      * runs its own HEV tun, whichever mode is selected.
      */

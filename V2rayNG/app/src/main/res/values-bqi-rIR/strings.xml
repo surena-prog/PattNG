@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">قپ ریت سی و در کشیڌن نوم دامنه واقعی ز کتنا (پؽش فرز رۊشن هڌ)</string>
     <string name="title_pref_route_only_enabled">ره وندن تینا تور جوستن routeOnly</string>
     <string name="summary_pref_route_only_enabled">نوم دامنه sniffed ن تینا سی تور جوستن و کار بگیرین وو نشۊوی موورد نزرن و عونوان نشۊوی IP ووردارین.</string>
+    <string name="title_pref_autopilot">یادآوری شبکهٔ AutoPilot</string>
+    <string name="summary_pref_autopilot">ببینین رو هر شبکه کدوم سرور جواب داده، هنگام وصل شدن خودکار همونو انتخاب کنین.</string>
+    <string name="title_pref_autopilot_failover">خودکار عوض کردن هنگام خرابی</string>
+    <string name="summary_pref_autopilot_failover">تونل جواب نداد، خودکار ببرین رو سرور بعدی‌ای که رو همین شبکه جواب می‌ده.</string>
 
     <string name="title_pref_local_dns_enabled">ره وندن DNS مهلی</string>
     <string name="summary_pref_local_dns_enabled">درخاستا DNS و هسته و من ایان وو و دست ماژول DNS پردازشت ابۊن (پؽشنهاڌ ابۊ ٱر لنگ تور جوستن سی دور زیڌن نشۊویا LAN وو وولات ٱسلی هڌین ره ونده بۊ)</string>

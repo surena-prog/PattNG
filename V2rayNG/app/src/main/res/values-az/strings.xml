@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">Trafikdən hədəf domenləri təyin edin (standart olaraq aktivdir).</string>
     <string name="title_pref_route_only_enabled">routeOnly aktivləşdir</string>
     <string name="summary_pref_route_only_enabled">Təyin edilmiş domen adını yalnız marşrutlaşdırma üçün istifadə edin və hədəf ünvanını IP ünvanı olaraq saxlayın.</string>
+    <string name="title_pref_autopilot">AutoPilot şəbəkə yaddaşı</string>
+    <string name="summary_pref_autopilot">Hər şəbəkədə hansı serverin işlədiyini yadda saxla və qoşulanda avtomatik onu seç.</string>
+    <string name="title_pref_autopilot_failover">Uğursuzluqda avtomatik keçid</string>
+    <string name="summary_pref_autopilot_failover">Tunel cavab vermədikdə, bu şəbəkədə işləyən növbəti serverə avtomatik keç.</string>
 
     <string name="title_pref_local_dns_enabled">Yerli DNS-i aktivləşdir</string>
     <string name="summary_pref_local_dns_enabled">DNS nüvənin DNS modulu tərəfindən emal olunur (LAN və ölkə daxili ünvanları yan keçmək lazımdırsa tövsiyə olunur)</string>

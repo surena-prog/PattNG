@@ -247,6 +247,10 @@
     <string name="summary_pref_sniffing_enabled">Detect destination domains from traffic (enabled by default).</string>
     <string name="title_pref_route_only_enabled">Enable routeOnly</string>
     <string name="summary_pref_route_only_enabled">Use the sniffed domain name for routing only, and keep the target address as the IP address.</string>
+    <string name="title_pref_autopilot">AutoPilot network memory</string>
+    <string name="summary_pref_autopilot">Remember which server worked on each network and select it automatically when connecting.</string>
+    <string name="title_pref_autopilot_failover">Auto switch on failure</string>
+    <string name="summary_pref_autopilot_failover">When the tunnel stops answering, switch to the next server that works on this network.</string>
 
     <string name="title_pref_local_dns_enabled">Enable local DNS</string>
     <string name="summary_pref_local_dns_enabled">DNS processed by core‘s DNS module (Recommended if you need routing bypassing LAN and mainland addresses)</string>

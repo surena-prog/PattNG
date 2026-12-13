@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">شناسایی دامنه‌های مقصد از ترافیک (به‌طور پیش‌فرض فعال است).</string>
     <string name="title_pref_route_only_enabled">فعال‌سازی routeOnly</string>
     <string name="summary_pref_route_only_enabled">از نام دامنهٔ شناسایی‌شده فقط برای مسیریابی استفاده کنید و آدرس مقصد را به‌صورت IP نگه دارید.</string>
+    <string name="title_pref_autopilot">حافظهٔ شبکهٔ AutoPilot</string>
+    <string name="summary_pref_autopilot">به خاطر بسپار روی هر شبکه کدام سرور جواب داد و هنگام اتصال خودکار همان را انتخاب کن.</string>
+    <string name="title_pref_autopilot_failover">تعویض خودکار هنگام خرابی</string>
+    <string name="summary_pref_autopilot_failover">وقتی تونل دیگر جواب نداد، خودکار به سرور بعدی که روی همین شبکه جواب می‌ده سوییچ کن.</string>
 
     <string name="title_pref_local_dns_enabled">فعال کردن DNS محلی</string>
     <string name="summary_pref_local_dns_enabled">درخواست های DNS به هسته وارد شده و توسط ماژول DNS پردازش می شوند (توصیه می شود در صورت نیاز به مسیریابی برای دور زدن آدرس های LAN و سرزمین اصلی فعال شود)</string>

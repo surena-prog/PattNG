@@ -27,6 +27,7 @@ import com.v2ray.ang.handler.NotificationManager
 import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.helper.MessageHelper
+import com.v2ray.ang.service.AutoPilotWatchdog
 import com.v2ray.ang.service.DialerNativeService
 import com.v2ray.ang.service.DialerWebviewService
 import com.v2ray.ang.service.NetworkMonitor
@@ -76,6 +77,16 @@ object CoreServiceManager {
     private var startsUnderWay = 0
 
     private val connectionTestScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * Owns the AutoPilot watchdog, see [AutoPilotWatchdog]; its children are cancelled on every
+     * stop so no probe loop outlives the service that owns it.
+     */
+    private val autoPilotScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** The AutoPilot probe loop of the running service, null while none runs. */
+    @Volatile
+    private var autoPilotWatchdog: AutoPilotWatchdog? = null
 
     /** Owns the Aether warm-up wait; cancelled on every start and stop so a stale wait cannot report. */
     private val aetherScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -184,6 +195,23 @@ object CoreServiceManager {
         currentVpnInterface = vpnInterface
         launchCore(service, vpnInterface)
         startNetworkMonitor(service)
+        startAutoPilotWatchdog(service)
+    }
+
+    /**
+     * Starts the AutoPilot probe loop once the core and the monitor of this start are up. The
+     * watchdog checks the settings on every probe, so a service that starts with both switches
+     * off only carries an idle timer until one is turned on.
+     */
+    private fun startAutoPilotWatchdog(service: Service) {
+        if (autoPilotWatchdog != null) return
+        autoPilotWatchdog = AutoPilotWatchdog(service = service, scope = autoPilotScope).also { it.start() }
+    }
+
+    /** Stops the AutoPilot probe loop; a stop must not leave a probe behind, repeated stops are no-ops. */
+    private fun stopAutoPilotWatchdog() {
+        autoPilotWatchdog?.stop()
+        autoPilotWatchdog = null
     }
 
     /**
@@ -446,6 +474,9 @@ object CoreServiceManager {
      */
     fun stopCoreLoop(): Boolean {
         connectionTestScope.coroutineContext.cancelChildren()
+        // Before the service is asked for, so a stop with no service still leaves no probe running.
+        stopAutoPilotWatchdog()
+        autoPilotScope.coroutineContext.cancelChildren()
         val service = getService() ?: return false
 
         networkMonitor?.unregister()
@@ -528,6 +559,11 @@ object CoreServiceManager {
      * @return True if the core is running again.
      */
     private fun reloadCore(askedBy: NetworkMonitor): Boolean {
+        // A handover put a different network under the tunnel: the failures counted against the
+        // old one say nothing about the new, so AutoPilot starts its count over before the
+        // reload's own traffic begins.
+        autoPilotWatchdog?.onNetworkChanged()
+
         val service = getService() ?: run {
             isReloading = false
             return false

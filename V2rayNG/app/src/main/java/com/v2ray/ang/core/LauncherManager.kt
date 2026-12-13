@@ -18,7 +18,9 @@ import com.v2ray.ang.root.RootManager
 import com.v2ray.ang.service.CoreProxyOnlyService
 import com.v2ray.ang.service.CoreRootService
 import com.v2ray.ang.service.CoreVpnService
+import com.v2ray.ang.util.AutoPilotPolicy
 import com.v2ray.ang.util.LogUtil
+import com.v2ray.ang.util.NetworkIdentity
 import com.v2ray.ang.util.Utils
 
 object LauncherManager {
@@ -28,6 +30,8 @@ object LauncherManager {
             context.toast(R.string.app_tile_first_use)
             return false
         }
+        // AutoPilot: a remembered profile for this network takes the start over the last selection.
+        applyAutoPilotSelection(context)
         try {
             startContextService(context)
         } catch (e: Exception) {
@@ -36,6 +40,34 @@ object LauncherManager {
             return false
         }
         return true
+    }
+
+    /**
+     * AutoPilot: selects the profile that answered a probe on the network the device is on now,
+     * so a start takes the configuration proven for this network instead of the last one used
+     * anywhere. Only a fresh start calls this — a restart must keep the selection it was given.
+     *
+     * @return the guid now selected, or null when the selection stands.
+     */
+    fun applyAutoPilotSelection(context: Context): String? {
+        if (!SettingsManager.isAutoPilotEnabled()) {
+            return null
+        }
+        val current = MmkvManager.getSelectServer()
+        val networkKey = NetworkIdentity.currentKey(context) ?: return null
+        val entry = MmkvManager.decodeNetworkMemory(networkKey) ?: return null
+        val guid = AutoPilotPolicy.rememberedGuid(
+            entry = entry,
+            nowMs = System.currentTimeMillis(),
+            currentGuid = current,
+            exists = { candidate -> MmkvManager.decodeServerConfig(candidate) != null },
+            runnable = { candidate ->
+                MmkvManager.decodeServerConfig(candidate)?.let { hasUsableServer(it) } == true
+            },
+        ) ?: return null
+        MmkvManager.setSelectServer(guid)
+        LogUtil.i(AppConfig.TAG, "AutoPilot: selected remembered profile $guid for network=$networkKey")
+        return guid
     }
 
     fun startService(context: Context, guid: String? = null) {

@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">Phát hiện tên miền đích từ lưu lượng truy cập (bật theo mặc định).</string>
     <string name="title_pref_route_only_enabled">Bật routeOnly</string>
     <string name="summary_pref_route_only_enabled">Chỉ dùng tên miền phát hiện được để định tuyến và giữ địa chỉ đích ở dạng địa chỉ IP.</string>
+    <string name="title_pref_autopilot">Bộ nhớ mạng AutoPilot</string>
+    <string name="summary_pref_autopilot">Ghi nhớ máy chủ nào hoạt động trên từng mạng và tự chọn nó khi kết nối.</string>
+    <string name="title_pref_autopilot_failover">Tự động chuyển khi lỗi</string>
+    <string name="summary_pref_autopilot_failover">Khi đường hầm ngừng phản hồi, tự động chuyển sang máy chủ tiếp theo hoạt động trên mạng này.</string>
 
     <string name="title_pref_local_dns_enabled">Bật DNS cục bộ</string>
     <string name="summary_pref_local_dns_enabled">DNS được xử lý bởi mô-đun DNS của Xray-core (khuyên dùng nếu cần định tuyến bỏ qua mạng LAN và địa chỉ ở Trung Quốc đại lục).</string>

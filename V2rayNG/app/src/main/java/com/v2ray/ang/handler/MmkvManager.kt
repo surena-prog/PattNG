@@ -19,6 +19,7 @@ import com.v2ray.ang.AppConfig.TAG
 import com.v2ray.ang.BuildConfig
 import com.v2ray.ang.dto.entities.AssetUrlCache
 import com.v2ray.ang.dto.entities.AssetUrlItem
+import com.v2ray.ang.dto.entities.NetworkMemoryEntry
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.moveItem
 import com.v2ray.ang.dto.entities.RulesetItem
@@ -28,6 +29,7 @@ import com.v2ray.ang.dto.entities.SubscriptionItem
 import com.v2ray.ang.dto.entities.SubscriptionUsageInfo
 import com.v2ray.ang.dto.entities.WebDavConfig
 import com.v2ray.ang.extension.moveGuid
+import com.v2ray.ang.util.AutoPilotPolicy
 import com.v2ray.ang.util.JsonUtil
 import com.v2ray.ang.util.LogUtil
 import com.v2ray.ang.util.Utils
@@ -48,6 +50,8 @@ object MmkvManager {
     private const val ID_SUB = "SUB"
     private const val ID_ASSET = "ASSET"
     private const val ID_SETTING = "SETTING"
+    private const val ID_NETWORK_MEMORY = "NETWORK_MEMORY"
+    private const val KEY_NETWORK_MEMORY_PREFIX = "NET_"
     private const val KEY_SELECTED_SERVER = "SELECTED_SERVER"
     private const val KEY_ANG_CONFIGS = "ANG_CONFIGS"
     private const val KEY_SUB_SERVER_PREFIX = "SUB_SERVERS_"
@@ -79,6 +83,10 @@ object MmkvManager {
     private val subStorage by lazy { MMKV.mmkvWithID(ID_SUB, MMKV.MULTI_PROCESS_MODE) }
     private val assetStorage by lazy { MMKV.mmkvWithID(ID_ASSET, MMKV.MULTI_PROCESS_MODE) }
     private val settingsStorage by lazy { MMKV.mmkvWithID(ID_SETTING, MMKV.MULTI_PROCESS_MODE) }
+    private val networkMemoryStorage by lazy { MMKV.mmkvWithID(ID_NETWORK_MEMORY, MMKV.MULTI_PROCESS_MODE) }
+
+    /** Guards the network-memory store across the app's processes; see [pruneNetworkMemoryLocked]. */
+    private val networkMemoryLock = Any()
 
     private inline fun <T> withProfileIndexLock(block: () -> T): T {
         return synchronized(mainStorage) {
@@ -595,6 +603,89 @@ object MmkvManager {
             }
         }
     }
+
+    //region AutoPilot network memory
+
+    /**
+     * The memory of one network, keyed by the network identity of
+     * `com.v2ray.ang.util.NetworkIdentity`. The daemon writes it and the UI reads it, so the
+     * storage is multi-process like the profile storage.
+     */
+    fun decodeNetworkMemory(networkKey: String): NetworkMemoryEntry? {
+        if (networkKey.isBlank()) {
+            return null
+        }
+        val json = networkMemoryStorage.decodeString(KEY_NETWORK_MEMORY_PREFIX + networkKey)
+        if (json.isNullOrBlank()) {
+            return null
+        }
+        return JsonUtil.fromJsonSafe(json, NetworkMemoryEntry::class.java)
+    }
+
+    /** Stores the memory [entry] of the network [networkKey] stands for; a refused write is logged. */
+    fun encodeNetworkMemory(networkKey: String, entry: NetworkMemoryEntry) {
+        if (networkKey.isBlank()) {
+            return
+        }
+        synchronized(networkMemoryLock) {
+            val success = networkMemoryStorage.encode(
+                KEY_NETWORK_MEMORY_PREFIX + networkKey,
+                JsonUtil.toJson(entry)
+            )
+            if (!success) {
+                LogUtil.e(TAG, "MmkvManager: the storage refused the network memory of $networkKey")
+            }
+            pruneNetworkMemoryLocked(System.currentTimeMillis())
+        }
+    }
+
+    /** Forgets the memory of the network [networkKey] stands for. */
+    fun removeNetworkMemory(networkKey: String) {
+        if (networkKey.isBlank()) {
+            return
+        }
+        synchronized(networkMemoryLock) {
+            networkMemoryStorage.remove(KEY_NETWORK_MEMORY_PREFIX + networkKey)
+        }
+    }
+
+    /**
+     * Drops every network memory [AutoPilotPolicy.isExpired] finds expired and, when the store
+     * still holds more than [AutoPilotPolicy.MAX_MEMORY_ENTRIES] entries after that, the oldest
+     * of the rest, so a device that crosses many networks keeps the ones it used lately.
+     *
+     * @return how many entries were removed.
+     */
+    fun pruneNetworkMemory(nowMs: Long): Int = synchronized(networkMemoryLock) {
+        pruneNetworkMemoryLocked(nowMs)
+    }
+
+    private fun pruneNetworkMemoryLocked(nowMs: Long): Int {
+        val keys = networkMemoryStorage.allKeys()?.toList() ?: return 0
+        var removed = 0
+        val entries = mutableListOf<Pair<String, NetworkMemoryEntry>>()
+        for (key in keys) {
+            if (!key.startsWith(KEY_NETWORK_MEMORY_PREFIX)) continue
+            val json = networkMemoryStorage.decodeString(key)
+            val entry = json?.let { JsonUtil.fromJsonSafe(it, NetworkMemoryEntry::class.java) }
+            if (entry == null || AutoPilotPolicy.isExpired(entry, nowMs)) {
+                networkMemoryStorage.remove(key)
+                removed++
+            } else {
+                entries.add(key to entry)
+            }
+        }
+        if (entries.size > AutoPilotPolicy.MAX_MEMORY_ENTRIES) {
+            entries.sortBy { it.second.successAt }
+            for ((key, _) in entries.take(entries.size - AutoPilotPolicy.MAX_MEMORY_ENTRIES)) {
+                networkMemoryStorage.remove(key)
+                removed++
+            }
+        }
+        return removed
+    }
+
+    //endregion
 
     /**
      * Removes all server configurations.

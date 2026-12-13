@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">اكتشاف نطاقات الوجهة من حركة المرور (مفعّل افتراضيًا).</string>
     <string name="title_pref_route_only_enabled">تمكين routeOnly</string>
     <string name="summary_pref_route_only_enabled">استخدم اسم النطاق الذي تم استخراجه للتوجيه فقط، واحتفظ بعنوان الوجهة كعنوان IP.</string>
+    <string name="title_pref_autopilot">ذاكرة الشبكة في AutoPilot</string>
+    <string name="summary_pref_autopilot">تذكّر أي خادم نجح على كل شبكة وحدّده تلقائيًا عند الاتصال.</string>
+    <string name="title_pref_autopilot_failover">تبديل تلقائي عند الفشل</string>
+    <string name="summary_pref_autopilot_failover">عندما يتوقف النفق عن الرد، بدّل تلقائيًا إلى الخادم التالي الذي يعمل على هذه الشبكة.</string>
 
     <string name="title_pref_local_dns_enabled">تفعيل DNS المحلي</string>
     <string name="summary_pref_local_dns_enabled">يتم معالجة DNS بواسطة وحدة DNS الأساسية (موصى به، إذا لزم تجاوز التوجيه لشبكة LAN وعنوان البر الرئيسي)</string>

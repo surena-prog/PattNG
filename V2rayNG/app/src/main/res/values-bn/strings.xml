@@ -244,6 +244,10 @@
     <string name="summary_pref_sniffing_enabled">ট্রাফিক থেকে গন্তব্য ডোমেইন শনাক্ত করুন (ডিফল্টভাবে চালু)।</string>
     <string name="title_pref_route_only_enabled">routeOnly সক্রিয় করুন</string>
     <string name="summary_pref_route_only_enabled">রুটিংয়ের জন্য শুধুমাত্র স্নিফড ডোমেইন নাম ব্যবহার করুন, এবং লক্ষ্য ঠিকানা হিসেবে আইপি ঠিকানা রাখুন।</string>
+    <string name="title_pref_autopilot">AutoPilot নেটওয়ার্ক স্মৃতি</string>
+    <string name="summary_pref_autopilot">প্রতিটি নেটওয়ার্কে কোন সার্ভার কাজ করেছিল তা মনে রাখুন এবং সংযোগের সময় স্বয়ংক্রিয়ভাবে সেটি নির্বাচন করুন।</string>
+    <string name="title_pref_autopilot_failover">ব্যর্থতায় স্বয়ংক্রিয় পরিবর্তন</string>
+    <string name="summary_pref_autopilot_failover">সুড়ঙ্গ সাড়া না দিলে এই নেটওয়ার্কে কাজ করা পরবর্তী সার্ভারে স্বয়ংক্রিয়ভাবে বদলে যান।</string>
 
     <string name="title_pref_local_dns_enabled">স্থানীয় DNS সক্রিয় করুন</string>
     <string name="summary_pref_local_dns_enabled">DNS মূল DNS মডিউল দ্বারা প্রক্রিয়া করা হয় (প্রস্তাবিত, যদি LAN এবং মূলভূমি ঠিকানার বাইপাসিং প্রয়োজন হয়)</string>
